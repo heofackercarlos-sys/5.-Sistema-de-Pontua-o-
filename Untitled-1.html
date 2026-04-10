@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Pontuação</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a1a2e;
+      color: #e8e8f0;
+      padding: 40px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #AFA9EC;
+      margin-bottom: 4px;
+    }
+
+    .subtitulo {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .caixa {
+      background: #16213e;
+      border: 1px solid #534AB7;
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .label-xp {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+
+    #numero-xp {
+      font-size: 60px;
+      font-weight: bold;
+      color: #AFA9EC;
+      line-height: 1.1;
+    }
+
+    .xp-texto {
+      font-size: 16px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .barra-bg {
+      height: 10px;
+      background: #2c2c4e;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    #barra-xp {
+      height: 10px;
+      background: #7F77DD;
+      border-radius: 5px;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    #nivel {
+      font-size: 14px;
+      font-weight: bold;
+      color: #AFA9EC;
+      margin-bottom: 24px;
+    }
+
+    .botoes {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s;
+    }
+
+    button:hover { opacity: 0.85; }
+    button:active { transform: scale(0.97); }
+
+    #btn-mais  { background: #EAF3DE; color: #27500A; }
+    #btn-menos { background: #FCEBEB; color: #791F1F; }
+    #btn-zerar { background: #2c2c4e; color: #aaa; }
+
+    #mensagem {
+      font-size: 13px;
+      color: #888;
+      min-height: 20px;
+    }
+
+    .voltar {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #AFA9EC;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .voltar:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="voltar">← Voltar ao início</a>
+
+  <h1>Sistema de Pontuação</h1>
+  <p class="subtitulo">Atividade 05 — HTML + CSS + JavaScript</p>
+
+  <div class="caixa">
+    <p class="label-xp">Pontuação Atual</p>
+    <div id="numero-xp">0</div>
+    <div class="xp-texto">XP</div>
+
+    <div class="barra-bg">
+      <div id="barra-xp"></div>
+    </div>
+
+    <div id="nivel">Nível: Iniciante</div>
+
+    <div class="botoes">
+      <button id="btn-mais"  onclick="adicionarXP(10)">+10 XP</button>
+      <button id="btn-menos" onclick="adicionarXP(-5)">-5 XP</button>
+      <button id="btn-zerar" onclick="zerarXP()">Zerar</button>
+    </div>
+
+    <div id="mensagem"></div>
+  </div>
+
+  <script>
+    var pontuacao = 0;
+    var MAX_XP    = 300;
+
+    // Lista de níveis com valor mínimo de XP para atingir
+    var niveis = [
+      { minimo: 0,   nome: "Iniciante"  },
+      { minimo: 30,  nome: "Aprendiz"   },
+      { minimo: 80,  nome: "Guerreiro"  },
+      { minimo: 150, nome: "Mestre"     },
+      { minimo: 250, nome: "Lendário"   }
+    ];
+
+    function adicionarXP(valor) {
+      // Não deixa a pontuação ficar negativa
+      pontuacao = Math.max(0, pontuacao + valor);
+
+      // Atualiza o número na tela
+      document.getElementById("numero-xp").textContent = pontuacao;
+
+      // Calcula a porcentagem para a barra (máximo de 300 XP)
+      var porcentagem = Math.min(pontuacao, MAX_XP) / MAX_XP * 100;
+      document.getElementById("barra-xp").style.width = porcentagem + "%";
+
+      // Descobre qual nível o jogador está
+      var nivelAtual = "Iniciante";
+      for (var i = 0; i < niveis.length; i++) {
+        if (pontuacao >= niveis[i].minimo) {
+          nivelAtual = niveis[i].nome;
+        }
+      }
+      document.getElementById("nivel").textContent = "Nível: " + nivelAtual;
+
+      // Mostra uma mensagem de acordo com o que aconteceu
+      if (valor > 0) {
+        document.getElementById("mensagem").textContent = "+" + valor + " XP ganhos!";
+      } else {
+        document.getElementById("mensagem").textContent = Math.abs(valor) + " XP perdidos.";
+      }
+    }
+
+    function zerarXP() {
+      pontuacao = 0;
+      document.getElementById("numero-xp").textContent = "0";
+      document.getElementById("barra-xp").style.width = "0%";
+      document.getElementById("nivel").textContent = "Nível: Iniciante";
+      document.getElementById("mensagem").textContent = "Pontuação zerada!";
+    }
+  </script>
+
+</body>
+</html>
